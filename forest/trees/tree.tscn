@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://forest/trees/tree.gd" id="1"]
+[ext_resource type="Material" path="res://forest/materials/wood.tres" id="2"]
+[ext_resource type="Resource" path="res://forest/species/birch.tres" id="3"]
+
+[node name="Tree" type="StaticBody3D" groups=["forest_trees"]]
+script = ExtResource("1")
+species = ExtResource("3")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+material_override = ExtResource("2")
+
+[node name="Branches" type="Node3D" parent="."]

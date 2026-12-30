@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://forest/trees/species.gd" id="1_type"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/birch_sprig.glb" id="2_arm"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/birch_fork.glb" id="3_fork"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/birch_leader.glb" id="4_leader"]
+
+[resource]
+script = ExtResource("1_type")
+common_name = "Abedul joven"
+height_range_m = Vector2(3, 5)
+diameter_range_m = Vector2(0.08, 0.12)
+density_kg_m3 = 590.0
+hardness = 0.28
+moisture = 0.43
+elasticity = 0.76
+sides = 8
+bark = Color(0.92941, 0.90588, 0.81176, 1)
+markings = Color(0.26275, 0.23922, 0.25882, 1)
+pale_bark = true
+root_flare = 1.55
+lean = 0.063
+branches = Array[PackedScene]([ExtResource("2_arm"), ExtResource("3_fork")])
+leader = ExtResource("4_leader")
+socket_levels = PackedFloat32Array(0.46, 0.539, 0.614, 0.672)
+arms_per_level = 2
+reach = Vector2(0.205, 0.159)
+crown_start = 0.755
+crown_width = 0.96

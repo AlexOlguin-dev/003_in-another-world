@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://de86sqgxbna0"]
+
+[ext_resource type="Script" uid="uid://cxrg4f5bdtrui" path="res://render/pixel_view.gd" id="1_display"]
+[ext_resource type="PackedScene" path="res://world/courtyard.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://world/forest/forest.tscn" id="4_forest"]
+
+[node name="Main" type="TextureRect" unique_id=136252580]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+script = ExtResource("1_display")
+
+[node name="World" type="SubViewport" parent="." unique_id=1973058961]
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Courtyard" parent="World" unique_id=2136885972 instance=ExtResource("2_world")]
+
+[node name="Forest" parent="World" instance=ExtResource("4_forest")]
+position = Vector3(0, 0, -19)
+
+[node name="Player" parent="World" unique_id=398538879 instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 7)

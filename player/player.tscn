@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://player/view_motion.gd" id="2_view"]
+[ext_resource type="Script" path="res://player/hands.gd" id="3_hands"]
+[ext_resource type="Texture2D" path="res://assets/player/hands/left_hand.png" id="4_left"]
+[ext_resource type="Texture2D" path="res://assets/player/hands/right_hand.png" id="5_right"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.33
+height = 1.78
+
+[node name="Player" type="CharacterBody3D"]
+floor_snap_length = 0.17
+script = ExtResource("1_player")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.89, 0)
+shape = SubResource("Capsule_player")
+
+[node name="View" type="Node3D" parent="."]
+position = Vector3(0, 1.61, 0)
+rotation = Vector3(-0.08726646, 0, 0)
+script = ExtResource("2_view")
+
+[node name="Camera3D" type="Camera3D" parent="View"]
+current = true
+fov = 73.0
+near = 0.05
+far = 220.0
+
+[node name="Hands" type="CanvasLayer" parent="View"]
+script = ExtResource("3_hands")
+
+[node name="LeftHand" type="Sprite2D" parent="View/Hands"]
+texture_filter = 1
+texture = ExtResource("4_left")
+centered = false
+
+[node name="RightHand" type="Sprite2D" parent="View/Hands"]
+texture_filter = 1
+texture = ExtResource("5_right")
+centered = false

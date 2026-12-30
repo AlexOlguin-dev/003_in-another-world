@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/forest/forest.gd" id="1_forest"]
+[ext_resource type="Script" path="res://world/forest/terrain.gd" id="2_ground"]
+[ext_resource type="Material" path="res://forest/materials/meadow.tres" id="3_meadow"]
+[ext_resource type="Script" path="res://world/forest/undergrowth.gd" id="4_plants"]
+[ext_resource type="Script" path="res://world/forest/sign.gd" id="5_sign"]
+[ext_resource type="PackedScene" path="res://forest/trees/tree.tscn" id="6_tree"]
+[ext_resource type="Resource" path="res://forest/species/birch.tres" id="7_birch"]
+[ext_resource type="Resource" path="res://forest/species/pine.tres" id="8_pine"]
+[ext_resource type="Resource" path="res://forest/species/oak.tres" id="9_oak"]
+
+[node name="Forest" type="Node3D"]
+script = ExtResource("1_forest")
+
+[node name="Terrain" type="StaticBody3D" parent="."]
+script = ExtResource("2_ground")
+
+[node name="Meadow" type="MeshInstance3D" parent="Terrain"]
+material_override = ExtResource("3_meadow")
+
+[node name="GroundCollider" type="CollisionShape3D" parent="Terrain"]
+
+[node name="Undergrowth" type="Node3D" parent="."]
+script = ExtResource("4_plants")
+
+[node name="Sign" type="StaticBody3D" parent="."]
+script = ExtResource("5_sign")
+
+[node name="BoardCollider" type="CollisionShape3D" parent="Sign"]
+
+[node name="PostCollider" type="CollisionShape3D" parent="Sign"]
+
+[node name="Sectors" type="Node3D" parent="."]
+
+[node name="A" type="Node3D" parent="Sectors"]
+
+[node name="A01" parent="Sectors/A" instance=ExtResource("6_tree")]
+position = Vector3(-30.1, 0, -18.7)
+tree_id = &"A01"
+species = ExtResource("7_birch")
+maturity = 0.56
+
+[node name="A02" parent="Sectors/A" instance=ExtResource("6_tree")]
+position = Vector3(-20.1, 0, -19.9)
+tree_id = &"A02"
+species = ExtResource("7_birch")
+maturity = 0.93
+
+[node name="A03" parent="Sectors/A" instance=ExtResource("6_tree")]
+position = Vector3(-32.4, 0, -30.5)
+tree_id = &"A03"
+species = ExtResource("7_birch")
+maturity = 0.99
+
+[node name="A04" parent="Sectors/A" instance=ExtResource("6_tree")]
+position = Vector3(-18.2, 0, -32.5)
+tree_id = &"A04"
+species = ExtResource("7_birch")
+maturity = 0.19
+
+[node name="A05" parent="Sectors/A" instance=ExtResource("6_tree")]
+position = Vector3(-25.9, 0, -41.6)
+tree_id = &"A05"
+species = ExtResource("7_birch")
+maturity = 0.74
+
+[node name="B" type="Node3D" parent="Sectors"]
+
+[node name="B01" parent="Sectors/B" instance=ExtResource("6_tree")]
+position = Vector3(-5.5, 0, -17.4)
+tree_id = &"B01"
+species = ExtResource("8_pine")
+maturity = 0.67
+
+[node name="B02" parent="Sectors/B" instance=ExtResource("6_tree")]
+position = Vector3(5.9, 0, -19.4)
+tree_id = &"B02"
+species = ExtResource("8_pine")
+maturity = 0.22
+
+[node name="B03" parent="Sectors/B" instance=ExtResource("6_tree")]
+position = Vector3(-7.9, 0, -30.7)
+tree_id = &"B03"
+species = ExtResource("8_pine")
+maturity = 0.46
+
+[node name="B04" parent="Sectors/B" instance=ExtResource("6_tree")]
+position = Vector3(6.5, 0, -31.6)
+tree_id = &"B04"
+species = ExtResource("8_pine")
+maturity = 0.95
+
+[node name="B05" parent="Sectors/B" instance=ExtResource("6_tree")]
+position = Vector3(-0.4, 0, -41.2)
+tree_id = &"B05"
+species = ExtResource("8_pine")
+maturity = 0.8
+
+[node name="C" type="Node3D" parent="Sectors"]
+
+[node name="C01" parent="Sectors/C" instance=ExtResource("6_tree")]
+position = Vector3(19.8, 0, -20.7)
+tree_id = &"C01"
+species = ExtResource("9_oak")
+maturity = 0.4
+
+[node name="C02" parent="Sectors/C" instance=ExtResource("6_tree")]
+position = Vector3(31.5, 0, -18.5)
+tree_id = &"C02"
+species = ExtResource("9_oak")
+maturity = 0.96
+
+[node name="C03" parent="Sectors/C" instance=ExtResource("6_tree")]
+position = Vector3(17, 0, -32.6)
+tree_id = &"C03"
+species = ExtResource("9_oak")
+maturity = 0.81
+
+[node name="C04" parent="Sectors/C" instance=ExtResource("6_tree")]
+position = Vector3(33, 0, -32.2)
+tree_id = &"C04"
+species = ExtResource("9_oak")
+maturity = 0.12
+
+[node name="C05" parent="Sectors/C" instance=ExtResource("6_tree")]
+position = Vector3(25.7, 0, -41.1)
+tree_id = &"C05"
+species = ExtResource("9_oak")
+maturity = 0.64

@@ -1,0 +1,40 @@
+# Godot 4. Los archivos .import, .uid y .gdignore se versionan.
+.godot/
+/android/
+export_credentials.cfg
+*.translation
+
+# Exportaciones del juego
+/build/
+/builds/
+/export/
+/exports/
+/*.exe
+/*.pck
+/*.apk
+/*.aab
+
+# Blender conserva los originales .blend y las exportaciones .glb
+*.blend[0-9]*
+*.blend@
+
+# Complemento local del editor
+/addons/funplay_mcp/
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+
+# Editores, archivos temporales y sistema operativo
+.vscode/
+.idea/
+*.log
+*.tmp
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store

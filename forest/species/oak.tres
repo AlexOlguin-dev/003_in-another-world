@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://forest/trees/species.gd" id="1_type"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/oak_sprig.glb" id="2_arm"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/oak_fork.glb" id="3_fork"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/oak_leader.glb" id="4_leader"]
+
+[resource]
+script = ExtResource("1_type")
+common_name = "Roble grueso"
+height_range_m = Vector2(8, 12)
+diameter_range_m = Vector2(0.45, 0.65)
+density_kg_m3 = 745.0
+hardness = 0.87
+moisture = 0.32
+elasticity = 0.33
+sides = 12
+bark = Color(0.46275, 0.31373, 0.22745, 1)
+markings = Color(0.22353, 0.15294, 0.15294, 1)
+pale_bark = false
+root_flare = 2.1
+lean = 0.042
+branches = Array[PackedScene]([ExtResource("2_arm"), ExtResource("3_fork")])
+leader = ExtResource("4_leader")
+socket_levels = PackedFloat32Array(0.285, 0.398, 0.516)
+arms_per_level = 3
+reach = Vector2(0.263, 0.229)
+crown_start = 0.725
+crown_width = 0.96

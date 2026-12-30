@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://forest/trees/species.gd" id="1_type"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/pine_sprig.glb" id="2_arm"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/pine_fork.glb" id="3_fork"]
+[ext_resource type="PackedScene" path="res://assets/forest/models/pine_leader.glb" id="4_leader"]
+
+[resource]
+script = ExtResource("1_type")
+common_name = "Pino mediano"
+height_range_m = Vector2(5, 8)
+diameter_range_m = Vector2(0.2, 0.3)
+density_kg_m3 = 510.0
+hardness = 0.53
+moisture = 0.38
+elasticity = 0.56
+sides = 9
+bark = Color(0.58039, 0.33333, 0.21176, 1)
+markings = Color(0.30196, 0.16471, 0.14902, 1)
+pale_bark = false
+root_flare = 1.49
+lean = 0.017
+branches = Array[PackedScene]([ExtResource("2_arm"), ExtResource("3_fork")])
+leader = ExtResource("4_leader")
+socket_levels = PackedFloat32Array(0.296, 0.415, 0.53, 0.64, 0.745)
+arms_per_level = 4
+reach = Vector2(0.25, 0.115)
+crown_start = 0.803
+first_branch_m = 2.55
+crown_width = 0.96
