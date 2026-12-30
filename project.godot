@@ -32,6 +32,14 @@ common/auto_focus_strategy=1
 
 [input]
 
+left_hand={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":81)]
+}
+right_hand={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69)]
+}
 move_forward={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,

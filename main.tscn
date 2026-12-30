@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://world/courtyard.tscn" id="2_world"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://world/forest/forest.tscn" id="4_forest"]
+[ext_resource type="PackedScene" path="res://items/axe/axe.tscn" id="5_axe"]
 
 [node name="Main" type="TextureRect" unique_id=136252580]
 texture_filter = 1
@@ -24,6 +25,14 @@ render_target_update_mode = 4
 
 [node name="Forest" parent="World" instance=ExtResource("4_forest")]
 position = Vector3(0, 0, -19)
+
+[node name="AxeLeft" parent="World" instance=ExtResource("5_axe")]
+position = Vector3(-0.68, 0.13, -15.6)
+rotation = Vector3(-1.5707963, -0.24, 0)
+
+[node name="AxeRight" parent="World" instance=ExtResource("5_axe")]
+position = Vector3(0.68, 0.13, -15.6)
+rotation = Vector3(1.5707963, 2.901593, 0)
 
 [node name="Player" parent="World" unique_id=398538879 instance=ExtResource("3_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 7)

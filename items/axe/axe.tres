@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3]
+
+[ext_resource type="Script" path="res://items/item_definition.gd" id="1_spec"]
+[ext_resource type="PackedScene" path="res://assets/items/axe/hacha.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/items/axe/hacha.png" id="3_sprite"]
+
+[resource]
+script = ExtResource("1_spec")
+model = ExtResource("2_model")
+dimensions_m = Vector3(0.394, 0.878, 0.12)
+mass_kg = 1.25
+drop_rotation_degrees = Vector3(-90, 0, 0)
+contact_padding_m = 0.02
+sprite = ExtResource("3_sprite")
+grip_type = &"hold_1"
+anchor_px = Vector2(116, 677)
+sprite_scale = 0.76
+hands_required = 1

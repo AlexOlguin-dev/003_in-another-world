@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/hand.gd" id="1"]
+
+[node name="Hand" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Palm" type="Sprite2D" parent="."]
+texture_filter = 1
+centered = false
+
+[node name="Anchor" type="Marker2D" parent="."]
+visible = false
+
+[node name="Object" type="Sprite2D" parent="Anchor"]
+texture_filter = 1
+centered = false
+
+[node name="Fingers" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+centered = false

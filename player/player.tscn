@@ -5,6 +5,12 @@
 [ext_resource type="Script" path="res://player/hands.gd" id="3_hands"]
 [ext_resource type="Texture2D" path="res://assets/player/hands/left_hand.png" id="4_left"]
 [ext_resource type="Texture2D" path="res://assets/player/hands/right_hand.png" id="5_right"]
+[ext_resource type="PackedScene" path="res://player/hand.tscn" id="6_hand"]
+[ext_resource type="Resource" path="res://player/grips/left_hold_1.tres" id="7_left"]
+[ext_resource type="Resource" path="res://player/grips/right_hold_1.tres" id="8_right"]
+[ext_resource type="Script" path="res://player/hand_grip.gd" id="9_grip"]
+[ext_resource type="Script" path="res://player/hand_reach.gd" id="10_reach"]
+[ext_resource type="PackedScene" path="res://player/pickup_hint.tscn" id="11_hint"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.33
@@ -29,15 +35,26 @@ fov = 73.0
 near = 0.05
 far = 220.0
 
+[node name="Reach" type="RayCast3D" parent="View/Camera3D" node_paths=PackedStringArray("player")]
+target_position = Vector3(0, 0, -2.65)
+collision_mask = 3
+script = ExtResource("10_reach")
+player = NodePath("../../..")
+
 [node name="Hands" type="CanvasLayer" parent="View"]
 script = ExtResource("3_hands")
 
-[node name="LeftHand" type="Sprite2D" parent="View/Hands"]
-texture_filter = 1
-texture = ExtResource("4_left")
-centered = false
+[node name="LeftHand" parent="View/Hands" node_paths=PackedStringArray("aim") instance=ExtResource("6_hand")]
+action = &"left_hand"
+open_hand = ExtResource("4_left")
+grips = Array[ExtResource("9_grip")]([ExtResource("7_left")])
+aim = NodePath("../../Camera3D/Reach")
 
-[node name="RightHand" type="Sprite2D" parent="View/Hands"]
-texture_filter = 1
-texture = ExtResource("5_right")
-centered = false
+[node name="RightHand" parent="View/Hands" node_paths=PackedStringArray("aim") instance=ExtResource("6_hand")]
+action = &"right_hand"
+right_side = true
+open_hand = ExtResource("5_right")
+grips = Array[ExtResource("9_grip")]([ExtResource("8_right")])
+aim = NodePath("../../Camera3D/Reach")
+
+[node name="PickupHint" parent="View/Hands" instance=ExtResource("11_hint")]

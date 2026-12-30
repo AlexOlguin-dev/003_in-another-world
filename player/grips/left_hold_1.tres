@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HandGrip" format=3]
+
+[ext_resource type="Script" path="res://player/hand_grip.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/player/hands/left_hand_hold_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/player/hands/left_hand_hold_1_fingers.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+palm = ExtResource("2")
+fingers = ExtResource("3")
+wrist_px = Vector2(145, 236)
+socket_px = Vector2(289, 169)
