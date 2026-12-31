@@ -6,6 +6,10 @@
 texture_filter = 1
 script = ExtResource("1")
 
+[node name="Forearm" type="Polygon2D" parent="."]
+visible = false
+texture_filter = 1
+
 [node name="Palm" type="Sprite2D" parent="."]
 texture_filter = 1
 centered = false

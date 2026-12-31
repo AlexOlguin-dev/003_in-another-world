@@ -12,11 +12,18 @@
 [ext_resource type="Script" path="res://player/hand_reach.gd" id="10_reach"]
 [ext_resource type="PackedScene" path="res://player/pickup_hint.tscn" id="11_hint"]
 
+[ext_resource type="Script" path="res://player/tool_application.gd" id="12_apply"]
+[ext_resource type="Script" path="res://player/tool_debug.gd" id="13_debug"]
+[ext_resource type="Script" path="res://player/tool_hint.gd" id="14_hint"]
+[ext_resource type="Script" path="res://player/reticle.gd" id="15_reticle"]
+
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.33
 height = 1.78
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
 floor_snap_length = 0.17
 script = ExtResource("1_player")
 
@@ -57,4 +64,26 @@ open_hand = ExtResource("5_right")
 grips = Array[ExtResource("9_grip")]([ExtResource("8_right")])
 aim = NodePath("../../Camera3D/Reach")
 
+[node name="Reticle" type="Control" parent="View/Hands"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_reticle")
+
 [node name="PickupHint" parent="View/Hands" instance=ExtResource("11_hint")]
+
+[node name="ToolHint" type="Control" parent="View/Hands"]
+visible = false
+mouse_filter = 2
+script = ExtResource("14_hint")
+
+[node name="ToolDebug" type="Control" parent="View/Hands"]
+visible = false
+mouse_filter = 2
+script = ExtResource("13_debug")
+
+[node name="Application" type="Node" parent="."]
+script = ExtResource("12_apply")

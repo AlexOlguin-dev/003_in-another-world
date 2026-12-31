@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://forest/trees/wood_response.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+resolution = 16
+band_m = 0.085
+failure_limit = 0.3
+creak_limit = 0.52
+interior = Color(0.937, 0.704, 0.395, 1)

@@ -1,6 +1,8 @@
 extends Resource
 class_name ItemDefinition
 
+const ToolProfile = preload("res://items/tool_profile.gd")
+
 @export_group("World")
 ## A GLB with one mesh per solid part. Model axes are Y up, X across, Z depth.
 @export var model: PackedScene
@@ -10,6 +12,8 @@ class_name ItemDefinition
 @export var drop_rotation_degrees := Vector3.ZERO
 ## Extra contact depth per face along the resting normal, in metres.
 @export_range(0.0, 0.03, 0.001) var contact_padding_m := 0.0
+
+@export var application: ToolProfile
 
 @export_group("Grip")
 @export var sprite: Texture2D

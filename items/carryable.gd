@@ -9,8 +9,28 @@ var placement_basis: Basis
 var _saved_layer: int
 var _saved_mask: int
 
+# Recovery belongs to the physical item, across grips, drops and mode changes.
+var _recovery_left := 0.0
+
+
+func _physics_process(delta: float) -> void:
+	_recovery_left = maxf(0.0, _recovery_left - delta)
+	if _recovery_left == 0.0:
+		set_physics_process(false)
+
+
+func ready_to_strike() -> bool:
+	return _recovery_left <= 0.0
+
+
+func start_recovery() -> void:
+	var spec := definition.application
+	_recovery_left = spec.recovery_s * spec.balance_factor * sqrt(mass / 1.25)
+	set_physics_process(_recovery_left > 0.0)
+
 
 func _ready() -> void:
+	set_physics_process(false)
 	if definition == null or definition.model == null or definition.sprite == null:
 		push_error("Assign a complete item definition to %s." % name)
 		return
@@ -64,7 +84,7 @@ func _build_model(skin: Vector3) -> void:
 
 
 func pick_up(hand: Node2D) -> bool:
-	if holder != null or definition.hands_required != 1:
+	if holder != null:
 		return false
 	holder = hand
 	_saved_layer = collision_layer

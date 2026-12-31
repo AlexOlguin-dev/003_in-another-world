@@ -5,6 +5,7 @@ render_mode unshaded, fog_disabled, shadows_disabled, depth_draw_never;
 // Only draw the displaced silhouette outside that mask, even across mesh seams.
 stencil_mode read, compare_not_equal, 1;
 uniform vec2 direction;
+uniform vec4 tint : source_color = vec4(1.0);
 
 void vertex() {
 	vec4 clip = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
@@ -14,6 +15,6 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = vec3(1.0);
+	ALBEDO = tint.rgb;
 	ALPHA = 1.0;
 }

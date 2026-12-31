@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://items/tool_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+operation = &"cut"
+edge_px = Vector2(397, 235)
+swing_scale = 1.3
+arc_lift_m = 0.085
+recovery_s = 0.3
+minimum_speed = 1.35
+minimum_draw_m = 0.12

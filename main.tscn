@@ -23,16 +23,14 @@ render_target_update_mode = 4
 
 [node name="Courtyard" parent="World" unique_id=2136885972 instance=ExtResource("2_world")]
 
-[node name="Forest" parent="World" instance=ExtResource("4_forest")]
-position = Vector3(0, 0, -19)
+[node name="Forest" parent="World" unique_id=108034234 instance=ExtResource("4_forest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)
 
-[node name="AxeLeft" parent="World" instance=ExtResource("5_axe")]
-position = Vector3(-0.68, 0.13, -15.6)
-rotation = Vector3(-1.5707963, -0.24, 0)
+[node name="AxeLeft" parent="World" unique_id=677574439 instance=ExtResource("5_axe")]
+transform = Transform3D(0.971338, 0.23770262, -1.794605e-08, 0, 7.54979e-08, 1, 0.23770262, -0.971338, 7.333398e-08, -0.68, 0.13, -15.6)
 
-[node name="AxeRight" parent="World" instance=ExtResource("5_axe")]
-position = Vector3(0.68, 0.13, -15.6)
-rotation = Vector3(1.5707963, 2.901593, 0)
+[node name="AxeRight" parent="World" unique_id=1189150526 instance=ExtResource("5_axe")]
+transform = Transform3D(-0.97133803, 0.23770232, 1.7946027e-08, 0, 7.54979e-08, -1, -0.23770232, -0.97133803, -7.3333986e-08, 0.68, 0.13, -15.6)
 
 [node name="Player" parent="World" unique_id=398538879 instance=ExtResource("3_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 7)

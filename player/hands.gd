@@ -7,9 +7,22 @@ extends CanvasLayer
 var breathing := 0.0
 var screen := Vector2.ZERO
 var art_scale := 1.0
+var _use_mode
+
+
+func use_tool(controller) -> void:
+	_use_mode = controller
+	pickup_hint.display(null, false, false)
+	for hand in [left, right]:
+		if controller != null:
+			hand.recoil = 0.0
+		hand.pose(screen, art_scale, Vector2.ZERO, 0.0)
+		hand.show_extension(false)
 
 
 func _ready() -> void:
+	left.partner = right
+	right.partner = left
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -23,6 +36,16 @@ func _layout() -> void:
 
 func animate(phase: float, gait: float, sprint: float, lag: Vector2,
 		air: float, impact: float, strength: float) -> void:
+	if _use_mode != null:
+		var stroke = _use_mode.motion
+		var camera := get_viewport().get_camera_3d()
+		var point := camera.unproject_position(stroke.point)
+		var hand: PlayerHand = _use_mode.active_hand
+		var depth: float = stroke.cursor.x * stroke.side
+		hand.apply_pose(art_scale, point, depth, stroke.tilt + stroke.vibration * strength)
+		if hand.held.definition.hands_required == 2:
+			hand.partner.assist_pose(screen, art_scale, hand)
+		return
 	breathing = fmod(breathing + get_process_delta_time() * 1.85, TAU)
 	var swing := sin(phase) * gait * lerpf(1.0, 1.75, sprint)
 	var common := -lag * 33.0

@@ -19,6 +19,9 @@ const DURATION := CONTACT + RETURN
 @onready var item_art: Sprite2D = $Anchor/Object
 @onready var fingers: Sprite2D = $Fingers
 
+var recoil := 0.0
+var input_locked := false
+var partner: PlayerHand
 var held: Carryable
 var _pending: Carryable
 var _contact_local: Vector3
@@ -46,7 +49,7 @@ func _open() -> void:
 
 
 func _grip_for(item: Carryable) -> HandGrip:
-	if item == null or item.definition.hands_required != 1:
+	if item == null:
 		return null
 	for grip in grips:
 		if grip.grip_type == item.definition.grip_type:
@@ -54,13 +57,22 @@ func _grip_for(item: Carryable) -> HandGrip:
 	return null
 
 
+func at_rest() -> bool:
+	return _elapsed >= DURATION
+
+
 func can_take(item: Carryable) -> bool:
-	return held == null and _elapsed >= DURATION and _grip_for(item) != null
+	if input_locked or held != null or not at_rest() or _grip_for(item) == null:
+		return false
+	return item.definition.hands_required == 1 or (
+			partner.held == null and partner.at_rest() and partner._grip_for(item) != null)
 
 
 func _grasp(item: Carryable) -> void:
 	var grip := _grip_for(item)
-	if grip == null or not item.pick_up(self):
+	if grip == null or (item.definition.hands_required == 2 and partner.held != null):
+		return
+	if not item.pick_up(self):
 		return
 	held = item
 	var definition := held.definition
@@ -84,6 +96,10 @@ func _grasp(item: Carryable) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if input_locked:
+		return
+	if partner.held != null and partner.held.definition.hands_required == 2:
+		return
 	if _elapsed >= DURATION:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or not Input.is_action_just_pressed(action):
 			return
@@ -114,5 +130,45 @@ func pose(screen: Vector2, art_scale: float, shift: Vector2, angle: float) -> vo
 	safe_shift = safe_shift.lerp(Vector2(-_side * 52.0, -49.0), reach)
 	var ratio := art_scale * _size
 	position = (corner + (_rest + safe_shift) * ratio).round()
+	if recoil > 0.001:
+		angle += _side * recoil
+		recoil *= exp(-get_process_delta_time() * 15.0)
 	rotation = lerpf(clampf(angle, -0.125, 0.125), _side * 0.08, reach)
 	scale = Vector2.ONE * ratio
+
+
+## Pose the common wrist pivot. The edge, palm and fingers keep their grip offsets.
+func apply_pose(art_scale: float, point: Vector2, depth: float, tilt: float) -> void:
+	var spec := held.definition
+	var edge := anchor.position + (spec.application.edge_px - spec.anchor_px) * item_art.scale
+	var turn := spec.application.rest_angle + 0.14 * depth + 0.29 * tilt
+	rotation = -_side * clampf(turn, -0.21, 0.87)
+	scale = Vector2.ONE * art_scale * _size * lerpf(1.12, 0.98, (depth + 1.0) / 1.24)
+	position = (point - (edge * scale).rotated(rotation)).round()
+	show_extension(true)
+
+
+func assist_pose(screen: Vector2, art_scale: float, primary: PlayerHand) -> void:
+	var socket := primary.anchor.global_position
+	var support := socket + Vector2(0.0, screen.y * 0.105).rotated(primary.rotation)
+	position = (support - Vector2(-_side * 65, -27) * art_scale).round()
+	rotation = primary.rotation * 0.55
+	scale = Vector2.ONE * art_scale
+
+
+func show_extension(enabled: bool) -> void:
+	$Forearm.visible = enabled
+	if not enabled or $Forearm.texture == palm.texture:
+		return
+	# Extend the two open boundaries of the supplied artwork behind the wrist.
+	var width := palm.texture.get_width()
+	var y := palm.texture.get_height() - 1.0
+	var x := width - 1.0 if right_side else 0.0
+	var shoulder := Vector2(x, y - 100.0)
+	var corner := Vector2(x, y)
+	var inner := Vector2(x - _side * 219.0, y)
+	var reach := Vector2(560.0 * _side, 570.0)
+	$Forearm.texture = palm.texture
+	$Forearm.position = palm.offset
+	$Forearm.polygon = PackedVector2Array([shoulder, corner, inner, inner + reach, corner + reach, shoulder + reach])
+	$Forearm.uv = PackedVector2Array([shoulder, corner, inner, inner, corner, shoulder])
